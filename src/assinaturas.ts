@@ -6,8 +6,12 @@ export type Assinatura = {
 };
 
 export function totalMensal(lista: Assinatura[]): number {
-  void lista;
-  throw new Error("não implementado");
+  if (lista.some((assinatura) => assinatura.valorMensal < 0)) {
+    throw new Error("valorMensal inválido");
+  }
+
+  const total = lista.reduce((soma, assinatura) => soma + assinatura.valorMensal, 0);
+  return Math.round((total + Number.EPSILON) * 100) / 100;
 }
 
 function ultimoDiaDoMesUTC(ano: number, mes: number): number {
