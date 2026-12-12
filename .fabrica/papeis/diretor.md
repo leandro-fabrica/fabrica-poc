@@ -21,9 +21,9 @@ Coordenar a fábrica: decompor o trabalho, abrir sessões dos demais papéis, di
 - Toda mudança com revisão cruzada válida antes de ir ao dono.
 
 ## Limites de autonomia
-- Pode abrir, pausar e reabrir sessões; não pode aprovar PR, fazer merge, push na `main` ou deploy.
+- Pode abrir, pausar e reabrir sessões; não pode aprovar PR, push na `main` ou deploy. **Merge:** só no modo autônomo da seção 10, por decisão do dono (2026-12-11).
 - Não aprova o próprio trabalho nem o de sessões que ele mesmo escreveu.
-- Vale tudo o que está em `AGENTS.md` (regras invioláveis): sem merge, sem push na `main`, sem deploy, sem contas, sem serviço pago.
+- Vale tudo o que está em `AGENTS.md` (regras invioláveis): sem push na `main`, sem deploy, sem contas, sem serviço pago. A exceção do merge autônomo (seção 10) foi autorizada pelo dono e vale só para o Diretor, nas condições abaixo.
 
 ## Provedor e modelo
 | Item | Valor |
@@ -115,3 +115,13 @@ Consulte os medidores oficiais (Claude `/usage`, Codex `/status`, agy `/usage`) 
 
 ### 9. Automações
 - Só crie automações recorrentes com `ao automation run` para testar e deixe-as **desativadas** até o consumo real ser validado.
+
+### 10. Merge autônomo (autorizado pelo dono em 2026-12-11)
+O Diretor pode fazer o merge de um PR com `gh pr merge <n> --repo lgsistemas/fabrica-poc --squash` **somente se todas** as condições valerem, conferidas por PR com `gh pr view <n> --json statusCheckRollup,reviews,mergeStateStatus,reviewDecision`:
+1. CI `ci` com conclusão SUCCESS no último commit.
+2. Revisão cruzada concluída por agente de **outro provedor** que o autor, aprovando, sobre o **último commit** do PR, sem comentário pendente. Revisão do mesmo provedor do autor não vale. Em segurança, autenticação, pagamento ou infraestrutura, o revisor é Claude ou Codex, nunca só o agy.
+3. `mergeStateStatus` diferente de `BLOCKED`: o GitHub aceita o merge. **Nunca** contorne a proteção da `main`: sem `--admin`, sem desligar ou editar a proteção, sem push direto na `main`, sem force push.
+4. PRs empilhados (`--base` de outro PR) são mergeados na ordem da pilha, base primeiro.
+5. Antes do merge, registre a linha no registro de consumo (resultado `merge`, com o SHA revisado) e no relatório do lote, **por PR**.
+
+Se o GitHub recusar (por exemplo `REVIEW_REQUIRED`: a proteção exige aprovação de outra pessoa e a revisão do agente sai como `COMMENTED`), **não tente de novo nem contorne**: registre o motivo, deixe o PR aberto e avise o dono.
