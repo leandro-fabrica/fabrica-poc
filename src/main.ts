@@ -62,7 +62,7 @@ function montar(app: HTMLElement) {
 
   form.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const r = validarEntrada({ nome: nome.input.value, valor: valor.input.value, dia: dia.input.value });
+    const r = validarEntrada({ nome: nome.input.value, valor: valor.input.value, dia: dia.input.value }, totalMensal(assinaturas));
     nome.erro.textContent = r.ok ? "" : (r.erros.nome ?? "");
     valor.erro.textContent = r.ok ? "" : (r.erros.valor ?? "");
     dia.erro.textContent = r.ok ? "" : (r.erros.dia ?? "");

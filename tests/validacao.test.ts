@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatarBRL, validarEntrada } from "../src/validacao";
+import { TOTAL_MAX_CENTAVOS, VALOR_MAX_CENTAVOS, formatarBRL, paraCentavos, somaCentavos, validarEntrada } from "../src/validacao";
 
 const ok = { nome: "Netflix", valor: "39,90", dia: "10" };
 
@@ -29,5 +29,28 @@ describe("validarEntrada", () => {
 describe("formatarBRL", () => {
   it("formata em reais", () => {
     expect(formatarBRL(1234.5).replace(/\s/g, " ")).toBe("R$ 1.234,50");
+  });
+});
+
+describe("tetos e precisão", () => {
+  it("aceita exatamente o teto por valor", () => {
+    expect(validarEntrada({ ...ok, valor: "100000,00" }).ok).toBe(true);
+    expect(VALOR_MAX_CENTAVOS).toBe(10_000_000);
+  });
+  it("rejeita um centavo acima do teto", () => {
+    expect(validarEntrada({ ...ok, valor: "100000,01" }).ok).toBe(false);
+  });
+  it("rejeita valores que perderiam precisão", () => {
+    expect(validarEntrada({ ...ok, valor: "9007199254740992,01" }).ok).toBe(false);
+    expect(paraCentavos("9007199254740992.01")).toBeNull();
+    expect(paraCentavos("19.9")).toBe(1990);
+  });
+  it("aceita total exatamente no limite e rejeita soma acima", () => {
+    const totalMenosUm = (TOTAL_MAX_CENTAVOS - 100) / 100;
+    expect(validarEntrada({ ...ok, valor: "1,00" }, totalMenosUm).ok).toBe(true);
+    expect(validarEntrada({ ...ok, valor: "1,01" }, totalMenosUm).ok).toBe(false);
+  });
+  it("soma em centavos sem erro de ponto flutuante", () => {
+    expect(somaCentavos([0.1, 0.2])).toBe(30);
   });
 });
