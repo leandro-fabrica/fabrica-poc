@@ -6,13 +6,13 @@ Antes de começar qualquer tarefa, **leia `.fabrica/papeis/<PAPEL>.md`**, onde `
 Formato do prompt de worker: `PAPEL: <papel> | NÍVEL: LIGHT|MEDIUM|HIGH|EXTRA_HIGH | TAREFA: <texto>`.
 
 ## Regras invioláveis (todos os papéis)
-1. Não fazer merge, não dar push na `main`, não fazer deploy. Trabalhe em branch/worktree próprio e abra PR.
+1. **Workers não fazem merge**, não dão push na `main` e não fazem deploy. Trabalhe em branch/worktree próprio e abra PR. Somente o **Diretor** pode fazer merge, nas condições da seção 10 de `.fabrica/papeis/diretor.md` (CI verde e revisão aprovada por agente de outro provedor no último commit). Push direto na `main`, `--admin` e alterar a proteção da `main` continuam proibidos para todos.
 2. Não ler nada fora do repositório.
 3. Não criar contas.
 4. Não usar serviço pago nem chave de API; só login de assinatura ou plano gratuito.
 5. Não acessar portas locais que não sejam do projeto.
 6. Parar e pedir o dono em: autenticação, gasto ou decisão crítica.
-7. Nenhum agente aprova o próprio trabalho. A aprovação que libera o merge é do dono (proteção do GitHub).
+7. Nenhum agente aprova o próprio trabalho. O merge do Diretor só acontece se a proteção do GitHub aceitar; se ela bloquear, o Diretor para e avisa o dono.
 8. Nunca gravar segredos, tokens ou senhas em arquivos, commits, logs ou passagens.
 
 ## Convenções
